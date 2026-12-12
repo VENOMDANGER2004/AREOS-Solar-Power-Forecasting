@@ -1,0 +1,82 @@
+{
+ "00_inverter_completeness": [
+  1357,
+  520
+ ],
+ "01_missing_data_map": [
+  1498,
+  873
+ ],
+ "02_distributions": [
+  1625,
+  1032
+ ],
+ "03_outliers_by_hour": [
+  1775,
+  1026
+ ],
+ "04_timeseries": [
+  1713,
+  854
+ ],
+ "05_power_heatmap": [
+  1442,
+  946
+ ],
+ "06_daily_profile": [
+  1364,
+  599
+ ],
+ "07_sensor_relations": [
+  2225,
+  636
+ ],
+ "08_temperature_effect": [
+  1006,
+  645
+ ],
+ "09_correlation": [
+  1762,
+  666
+ ],
+ "10_inverter_efficiency": [
+  1056,
+  599
+ ],
+ "11_inverter_health": [
+  1464,
+  858
+ ],
+ "12_clouds": [
+  1776,
+  576
+ ],
+ "13_model_comparison": [
+  1925,
+  636
+ ],
+ "14_learning_curve": [
+  1056,
+  622
+ ],
+ "15_actual_vs_predicted": [
+  1775,
+  696
+ ],
+ "16_feature_importance": [
+  1261,
+  645
+ ],
+ "17_holdout_timeseries": [
+  1512,
+  589
+ ],
+ "18_forecast_horizons": [
+  1068,
+  599
+ ],
+ "19_energy_decisions": [
+  1398,
+  566
+ ]
+}

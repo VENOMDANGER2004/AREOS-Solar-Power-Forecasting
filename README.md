@@ -10,6 +10,11 @@ Training R² is 0.990, so the model does as well on new days as on the days it l
 
 ![Held-out week: actual vs. predicted, with 80 % interval](reports/figures/17_holdout_timeseries.png)
 
+**Project website:** the [`website/`](website) folder is a Next.js site that walks through one real
+day at the plant while showing the model's predictions, the circuit in 3D, the build, the results
+and the presentation. To put it online, import this repository on Vercel and set the Root Directory
+to `website` (details in [website/README.md](website/README.md)).
+
 ## Contents
 1. [Results](#results)
 2. [Overfitting: what was checked and fixed](#overfitting-what-was-checked-and-fixed)
@@ -18,6 +23,7 @@ Training R² is 0.990, so the model does as well on new days as on the days it l
 5. [Method](#method)
 6. [IoT version: ESP32 hardware and connections](#iot-version-esp32-hardware-and-connections)
 7. [Limitations and next steps](#limitations-and-next-steps)
+8. [Project website](website/README.md)
 
 ## Results
 
@@ -107,6 +113,7 @@ AREOS-Solar-Power-Forecasting/
 │   ├── model_comparison.csv
 │   └── tuning_results.csv
 ├── data/README.md         how to get the dataset
+├── website/               project site (Next.js, Three.js, Babylon.js, GSAP, daisyUI)
 ├── requirements.txt
 └── LICENSE
 ```

@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: false;
+  logs: false;
+}
+
+/* Night-to-dusk theme used for most of the page. */
+@plugin "daisyui/theme" {
+  name: "areos";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0f1630;
+  --color-base-200: #0b1126;
+  --color-base-300: #1a2346;
+  --color-base-content: #e8ecf5;
+  --color-primary: #f4a23c;
+  --color-primary-content: #231505;
+  --color-secondary: #6e92f0;
+  --color-secondary-content: #0a1433;
+  --color-accent: #b9a4e8;
+  --color-accent-content: #1c1233;
+  --color-neutral: #1b2446;
+  --color-neutral-content: #dce2f0;
+  --color-info: #6e92f0;
+  --color-info-content: #0a1433;
+  --color-success: #4cc38a;
+  --color-success-content: #062616;
+  --color-warning: #f0b429;
+  --color-warning-content: #2b1d00;
+  --color-error: #e5534b;
+  --color-error-content: #2d0705;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+/* Midday plate: the one light section, the peak of the day. */
+@plugin "daisyui/theme" {
+  name: "noon";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #f3f6fb;
+  --color-base-200: #e7ecf5;
+  --color-base-300: #d3dbea;
+  --color-base-content: #141b33;
+  --color-primary: #b85c12;
+  --color-primary-content: #fff7ee;
+  --color-secondary: #2c55c8;
+  --color-secondary-content: #f2f5ff;
+  --color-accent: #6b4fbf;
+  --color-accent-content: #f6f2ff;
+  --color-neutral: #1b2446;
+  --color-neutral-content: #e8ecf5;
+  --color-info: #2c55c8;
+  --color-info-content: #f2f5ff;
+  --color-success: #1e8a5a;
+  --color-success-content: #f0fff7;
+  --color-warning: #a86b00;
+  --color-warning-content: #fff8e8;
+  --color-error: #c2362f;
+  --color-error-content: #fff1f0;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.875rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --font-display: var(--font-archivo), "Arial Narrow", system-ui, sans-serif;
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0f1630;
+  --color-sun: #f4a23c;
+  --color-cell: #6e92f0;
+  --color-cell-deep: #2c55c8;
+  --color-dawn: #3a2c55;
+  --color-mist: #a7aec4;
+  --ease-film: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    background: #0f1630;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans text-base-content antialiased;
+    background: transparent;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-sun) 45%, transparent);
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-sun);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Expanded Archivo: wide, heavy title-card lettering. */
+  .display {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 125;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 0.94;
+  }
+
+  .display-tight {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 112;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.05;
+  }
+
+  /* Time-of-day stamp that opens each section; it is the HUD clock for that section. */
+  .clockstamp {
+    font-family: var(--font-display);
+    font-variation-settings: "wdth" 100;
+    font-weight: 300;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .num {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .measure {
+    max-width: 62ch;
+  }
+
+  .section-pad {
+    padding-block: clamp(6rem, 14vh, 10rem);
+    padding-inline: clamp(1.25rem, 5vw, 4rem);
+  }
+
+  .hairline {
+    border-color: color-mix(in oklab, currentColor 16%, transparent);
+  }
+
+  .panel {
+    background: color-mix(in oklab, var(--color-base-100) 72%, transparent);
+    border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+    border-radius: var(--radius-box);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    backdrop-filter: blur(14px) saturate(1.1);
+  }
+}
+
+/* Fixed 3D sky behind everything. */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 70% at 70% 100%, #3a2c55 0%, transparent 60%),
+    linear-gradient(#070b1c, #0f1630 55%, #241d3e);
+}
+
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease-film);
+}
+
+.stage canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+/* Darkens the sky behind long-form sections so text keeps its contrast. */
+.stage-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(9 13 32 / calc(var(--scrim, 0) * 0.92)) 0%,
+    rgb(9 13 32 / calc(var(--scrim, 0) * 0.7)) 55%,
+    rgb(9 13 32 / calc(var(--scrim, 0) * 0.45)) 100%
+  );
+}
+
+#smooth-wrapper {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+/* Film grain, very light, over the whole frame. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Letterbox bars for the opening shot. */
+.letterbox::before,
+.letterbox::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: calc(var(--bar, 0px) * (1 - var(--open, 0)));
+  background: #05070f;
+  z-index: 55;
+  pointer-events: none;
+}
+
+.letterbox::before {
+  top: 0;
+}
+
+.letterbox::after {
+  bottom: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Spotlight (Aceternity pattern) */
+.spotlight {
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  opacity: 0;
+  filter: blur(2px);
+}
+
+/* Tracing beam (Aceternity pattern) */
+.beam-track {
+  position: absolute;
+  left: 0.6875rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: color-mix(in oklab, currentColor 14%, transparent);
+  border-radius: 2px;
+}
+
+.beam-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: top;
+  transform: scaleY(0);
+  border-radius: 2px;
+  background: linear-gradient(var(--color-sun), #e06a3a 60%, var(--color-dawn));
+}
+
+/* Data path drawn on wires in the schematic */
+.wire-flow {
+  stroke-dasharray: 4 10;
+  animation: wire-flow 1.2s linear infinite;
+}
+
+@keyframes wire-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
