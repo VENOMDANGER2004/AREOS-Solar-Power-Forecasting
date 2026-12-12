@@ -19,7 +19,7 @@ export const metadata = {
   description:
     "AREOS predicts solar output from sensor readings and decides when a home should run on solar, solar plus grid, or grid. Held-out R² 0.995, running on an ESP32.",
   applicationName: "AREOS",
-  authors: [{ name: "Vaibhav Sharma" }],
+  authors: [{ name: "Vaibhav Sharma" }, { name: "Pranshu Jain" }],
   keywords: ["solar forecasting", "ESP32", "machine learning", "IoT", "renewable energy", "SVR"],
   openGraph: {
     title: "AREOS | Solar power forecasting on an ESP32",

@@ -19,7 +19,11 @@ export default function Footer() {
             <p className="mt-3 text-base-content/85">
               A group project at Thapar Institute of Engineering and Technology, Patiala.
             </p>
-            <p className="mt-2 text-base-content/85">Programmer: Vaibhav Sharma</p>
+            <p className="mt-4 text-sm text-mist">Wiring and programming</p>
+            <ul className="mt-1 text-base-content/85">
+              <li>Vaibhav Sharma</li>
+              <li>Pranshu Jain</li>
+            </ul>
           </div>
           <div>
             <h2 className="text-sm text-mist">Links</h2>
