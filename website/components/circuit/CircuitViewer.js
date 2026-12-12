@@ -29,7 +29,9 @@ export default function CircuitViewer({ selected, onSelect }) {
   const onSelectRef = useRef(onSelect);
   const [status, setStatus] = useState("idle");
 
+  const selectedRef = useRef(selected);
   onSelectRef.current = onSelect;
+  selectedRef.current = selected;
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -58,6 +60,7 @@ export default function CircuitViewer({ selected, onSelect }) {
           onLabels: updateLabels,
         });
         sceneRef.current = scene;
+        scene.select(selectedRef.current);
         unsub = dayClock.subscribe((m) => scene.setDecision(slotAt(m).decision));
         await scene.ready();
         if (disposed) return;
