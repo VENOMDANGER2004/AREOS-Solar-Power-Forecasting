@@ -1,0 +1,19 @@
+# Dataset (download from Kaggle, see data/README.md)
+data/raw/
+
+# Generated per run
+reports/holdout_predictions.csv
+*.log
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
