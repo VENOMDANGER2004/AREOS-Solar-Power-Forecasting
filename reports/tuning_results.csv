@@ -1,0 +1,6 @@
+model,settings passing guard,train R2,validation R2,gap,validation MAE (kW),seconds,best parameters
+SVR (RBF),25/40,0.9905,0.9892,0.0013,468.1812,12.4968,"{'C': np.float64(91339.9585), 'epsilon': np.float64(86.3282), 'gamma': np.float64(0.0075)}"
+Extra Trees,38/40,0.9907,0.9885,0.0022,538.5251,64.4749,"{'max_depth': 9, 'max_features': np.float64(0.91), 'min_samples_leaf': 16}"
+Ridge,40/40,0.9895,0.9886,0.0009,546.2878,2.1909,{'alpha': np.float64(1.2173)}
+Gradient Boosting,3/40,0.9909,0.9882,0.0027,573.3169,56.2547,"{'learning_rate': np.float64(0.021), 'max_depth': 2, 'min_samples_leaf': 68, 'n_estimators': 269, 'subsample': np.float64(0.6163)}"
+Hist Gradient Boosting (monotonic),3/40,0.9906,0.9879,0.0027,586.2796,13.4695,"{'l2_regularization': np.float64(0.1176), 'learning_rate': np.float64(0.0352), 'max_depth': 2, 'max_iter': 140, 'max_leaf_nodes': 4, 'min_samples_leaf': 108}"

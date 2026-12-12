@@ -1,0 +1,174 @@
+{
+  "selected_model": "SVR (RBF)",
+  "overfitting_guard_max_gap": 0.003,
+  "cv_day_grouped": {
+    "train R2": 0.9905,
+    "validation R2": 0.9892,
+    "gap": 0.0013,
+    "validation MAE (kW)": 468.2
+  },
+  "holdout": {
+    "AREOS final: SVR (RBF)": {
+      "train R2": 0.9904,
+      "held-out R2": 0.9949,
+      "MAE (kW)": 326.4489,
+      "RMSE (kW)": 541.0711,
+      "nRMSE (%)": 1.8777,
+      "Accuracy (1-WAPE, %)": 97.0171
+    },
+    "AREOS IoT (LDR + DHT11 inputs only)": {
+      "train R2": 0.99,
+      "held-out R2": 0.9945,
+      "MAE (kW)": 359.5722,
+      "RMSE (kW)": 566.6195,
+      "nRMSE (%)": 1.9664,
+      "Accuracy (1-WAPE, %)": 96.7144
+    },
+    "Previous version (unconstrained tree ensemble)": {
+      "train R2": 0.9977,
+      "held-out R2": 0.9943,
+      "MAE (kW)": 369.9675,
+      "RMSE (kW)": 575.9644,
+      "nRMSE (%)": 1.9988,
+      "Accuracy (1-WAPE, %)": 96.6194
+    },
+    "AREOS v1 (GBR, 4 features)": {
+      "train R2": 0.9975,
+      "held-out R2": 0.9921,
+      "MAE (kW)": 416.0442,
+      "RMSE (kW)": 676.0813,
+      "nRMSE (%)": 2.3463,
+      "Accuracy (1-WAPE, %)": 96.1984
+    },
+    "Linear (irradiance only)": {
+      "train R2": 0.985,
+      "held-out R2": 0.9833,
+      "MAE (kW)": 767.9485,
+      "RMSE (kW)": 985.2901,
+      "nRMSE (%)": 3.4193,
+      "Accuracy (1-WAPE, %)": 92.9829
+    }
+  },
+  "interval_80_coverage": {
+    "raw_quantile": 0.6087,
+    "conformal": 0.8668,
+    "conformal_margin_kw": 196.9
+  },
+  "decision_agreement": {
+    "point": 0.9837,
+    "cautious_p10": 0.9321
+  },
+  "forecast": {
+    "15": {
+      "chosen by CV": "Correction",
+      "R2 model": 0.8552,
+      "R2 persistence": 0.8289,
+      "R2 smart persistence": 0.8463,
+      "Accuracy model (1-WAPE, %)": 83.8507,
+      "skill vs smart persistence": 0.0291
+    },
+    "30": {
+      "chosen by CV": "Correction",
+      "R2 model": 0.7965,
+      "R2 persistence": 0.6818,
+      "R2 smart persistence": 0.7478,
+      "Accuracy model (1-WAPE, %)": 80.2742,
+      "skill vs smart persistence": 0.1018
+    },
+    "60": {
+      "chosen by CV": "Correction",
+      "R2 model": 0.7582,
+      "R2 persistence": 0.466,
+      "R2 smart persistence": 0.6967,
+      "Accuracy model (1-WAPE, %)": 77.6697,
+      "skill vs smart persistence": 0.1072
+    },
+    "120": {
+      "chosen by CV": "Correction",
+      "R2 model": 0.704,
+      "R2 persistence": -0.2347,
+      "R2 smart persistence": 0.523,
+      "Accuracy model (1-WAPE, %)": 75.4976,
+      "skill vs smart persistence": 0.2123
+    }
+  },
+  "tuning": {
+    "SVR (RBF)": {
+      "train R2": 0.9905,
+      "validation R2": 0.9892,
+      "gap": 0.0013,
+      "validation MAE (kW)": 468.2,
+      "passing": "25/40",
+      "best_params": {
+        "C": 91339.9585,
+        "epsilon": 86.3282,
+        "gamma": 0.0075
+      }
+    },
+    "Extra Trees": {
+      "train R2": 0.9907,
+      "validation R2": 0.9885,
+      "gap": 0.0022,
+      "validation MAE (kW)": 538.5,
+      "passing": "38/40",
+      "best_params": {
+        "max_depth": 9,
+        "max_features": 0.91,
+        "min_samples_leaf": 16
+      }
+    },
+    "Ridge": {
+      "train R2": 0.9895,
+      "validation R2": 0.9886,
+      "gap": 0.0009,
+      "validation MAE (kW)": 546.3,
+      "passing": "40/40",
+      "best_params": {
+        "alpha": 1.2173
+      }
+    },
+    "Gradient Boosting": {
+      "train R2": 0.9909,
+      "validation R2": 0.9882,
+      "gap": 0.0027,
+      "validation MAE (kW)": 573.3,
+      "passing": "3/40",
+      "best_params": {
+        "learning_rate": 0.021,
+        "max_depth": 2,
+        "min_samples_leaf": 68,
+        "n_estimators": 269,
+        "subsample": 0.6163
+      }
+    },
+    "Hist Gradient Boosting (monotonic)": {
+      "train R2": 0.9906,
+      "validation R2": 0.9879,
+      "gap": 0.0027,
+      "validation MAE (kW)": 586.3,
+      "passing": "3/40",
+      "best_params": {
+        "l2_regularization": 0.1176,
+        "learning_rate": 0.0352,
+        "max_depth": 2,
+        "max_iter": 140,
+        "max_leaf_nodes": 4,
+        "min_samples_leaf": 108
+      }
+    }
+  },
+  "previous_version": {
+    "train R2": 0.9979,
+    "validation R2": 0.9894,
+    "gap (train - val)": 0.0085,
+    "validation MAE (kW)": 495.6722,
+    "validation RMSE (kW)": 832.9123
+  },
+  "observed_temp_coeff_pct_per_C": -0.493,
+  "data": {
+    "train_days": 27,
+    "test_days": 7,
+    "train_rows": 1383,
+    "test_rows": 368
+  }
+}
